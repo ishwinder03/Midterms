@@ -1,0 +1,11 @@
+{
+  "name": "fathom",
+  "version": "1.0.0",
+  "description": "A seven-round rarity quiz: the rarer your correct answer, the deeper you dive.",
+  "private": true,
+  "scripts": {
+    "test": "node tests/engine.test.js",
+    "start": "python3 -m http.server 8000"
+  },
+  "license": "MIT"
+}
