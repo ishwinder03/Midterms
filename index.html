@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fathom</title>
+<meta name="description" content="Fathom: a seven-round rarity quiz. Name the answer nobody else would and dive deeper than your friends.">
+<meta name="theme-color" content="#04182a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#" id="homeLink">Fathom</a>
+  <span class="hud" id="hud"></span>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="home" class="screen">
+    <div class="hero">
+      <div class="hero-copy">
+        <h1>Fathom</h1>
+        <p class="lede">Seven questions. Any correct answer counts, but the rarer it is, the deeper you dive. Name what nobody else would and sink to the bottom of the Mariana Trench.</p>
+      </div>
+      <ol class="hero-zones" id="heroZones" aria-label="Ocean zones"></ol>
+      <svg class="trench" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 40 C180 30 300 70 430 60 C560 50 640 20 720 40 L790 150 L860 160 L900 52 C1000 30 1100 60 1200 44 L1200 160 L0 160Z" fill="#010810"/>
+        <path d="M0 40 C180 30 300 70 430 60 C560 50 640 20 720 40" fill="none" stroke="#0f3a52" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <div class="band setup">
+      <div class="challenge" id="challengeBanner" hidden></div>
+
+      <form id="setupForm" class="setup-grid" autocomplete="off">
+        <div class="field">
+          <label for="playerName">Your diver name</label>
+          <input id="playerName" maxlength="14" placeholder="e.g. Ishu" required>
+          <small>Letters and numbers, shown to anyone you challenge.</small>
+        </div>
+
+        <fieldset class="themes" id="themePicker">
+          <legend>Choose a theme</legend>
+          <div class="theme-grid" id="themeGrid"></div>
+        </fieldset>
+
+        <div class="go">
+          <button class="btn primary" type="submit" id="startBtn">Start the dive</button>
+          <p class="best" id="bestLine"></p>
+        </div>
+      </form>
+
+      <details class="code-entry">
+        <summary>Got a challenge code from a friend?</summary>
+        <form id="codeForm" class="code-row" autocomplete="off">
+          <input id="codeInput" placeholder="vs1-geo-…" aria-label="Challenge code">
+          <button class="btn" type="submit">Load challenge</button>
+        </form>
+        <p class="err" id="codeErr" hidden>That code doesn't look right. Check it was copied in full.</p>
+      </details>
+    </div>
+
+    <div class="band how">
+      <h2>How the scoring works</h2>
+      <div class="how-grid">
+        <div>
+          <p>Every question has a hidden chart of the answers people give. Common answers keep you near the surface. Rare but correct answers send you down, all the way to the Challenger Deep at 10,994&nbsp;m.</p>
+          <p>Your score for a round is the depth you reach, in metres. Add up all seven dives for your total. Wrong, made-up or blank answers leave you on the beach at 0&nbsp;m.</p>
+          <p class="fine">There's no player history yet, so the answer charts are estimates written by an AI (Claude). It judged how often people would think of each answer from how famous, taught and talked-about it is. Spelling is forgiven within a letter or two.</p>
+        </div>
+        <table class="zones">
+          <thead><tr><th>Zone</th><th>Depth</th><th>Share of players</th></tr></thead>
+          <tbody id="zoneRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAY -->
+  <section id="play" class="screen" hidden>
+    <div class="play-grid">
+      <div class="gauge" id="gauge" aria-hidden="true"></div>
+      <div class="stage">
+        <p class="round" id="roundLabel"></p>
+        <h2 class="question" id="questionText"></h2>
+        <p class="vs-line" id="vsLine" hidden></p>
+
+        <form id="answerForm" class="answer" autocomplete="off">
+          <input id="answerInput" placeholder="Type one answer…" aria-label="Your answer" spellcheck="false">
+          <button class="btn primary" type="submit">Dive</button>
+        </form>
+        <div class="timer" id="timer"><i id="timerBar"></i><span id="timerText"></span></div>
+        <button class="link" id="skipBtn" type="button">Pass on this one</button>
+
+        <div class="reveal" id="reveal" hidden>
+          <div class="result">
+            <p class="depth"><span id="depthNum">0</span><small> m</small></p>
+            <div>
+              <p class="zone" id="zoneName"></p>
+              <p class="verdict" id="verdict"></p>
+              <p class="opp" id="oppLine" hidden></p>
+            </div>
+          </div>
+          <div class="lists">
+            <div>
+              <h3>Shallowest answers</h3>
+              <ul class="bars" id="topList"></ul>
+            </div>
+            <div>
+              <h3>Some deep cuts</h3>
+              <ul class="bars deep" id="deepList"></ul>
+            </div>
+          </div>
+          <button class="btn primary" id="nextBtn" type="button">Next dive</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="screen" hidden>
+    <div class="band results">
+      <div class="total-card">
+        <p class="eyebrow" id="resTheme"></p>
+        <p class="total"><span id="resTotal">0</span><small> m</small></p>
+        <p class="rank" id="resRank"></p>
+        <p class="versus" id="resVersus" hidden></p>
+      </div>
+
+      <div class="scroll">
+        <table class="log" id="resTable"></table>
+      </div>
+
+      <div class="share">
+        <h2>Challenge a friend</h2>
+        <p>Send them this link. They'll get the same seven questions, see your answers after each round, and try to dive deeper.</p>
+        <div class="code-row">
+          <input id="shareLink" readonly aria-label="Challenge link">
+          <button class="btn primary" id="copyBtn" type="button">Copy link</button>
+        </div>
+        <p class="fine">If the link won't open for them, they can paste this code on the home screen: <code id="shareCode"></code></p>
+        <p class="fine" id="copyMsg" role="status"></p>
+      </div>
+
+      <div class="again">
+        <button class="btn primary" id="againBtn" type="button">New dive, same theme</button>
+        <button class="btn" id="menuBtn" type="button">Change theme</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">Fathom is an original prototype. The answer charts are AI estimates, not survey data.</footer>
+
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
