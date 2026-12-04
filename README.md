@@ -80,15 +80,21 @@ Opening `index.html` straight from disk also works.
 
 ## Put it online (shareable link)
 
-The repo includes `.github/workflows/pages.yml`, which runs the tests and deploys to GitHub Pages
-on every push.
+The game is live at **https://ishwinder03.github.io/Midterms/**.
 
-1. On GitHub, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
-2. Push, or run the workflow from the **Actions** tab.
-3. The game is live at `https://<user>.github.io/<repo>/`.
+GitHub Pages serves the `gh-pages` branch, which holds only the site files
+(`index.html`, `css/`, `js/`). To publish changes, copy those files onto `gh-pages` and push it:
 
-GitHub Pages on a private repository needs a paid GitHub plan. On a free plan, make the repo public
-or drag the folder onto any static host (Netlify Drop, Cloudflare Pages, Vercel).
+```bash
+git checkout gh-pages
+git checkout <your-branch> -- index.html css js
+git commit -m "Update site" && git push
+git checkout <your-branch>
+```
+
+Challenge links always point to that address (`PUBLIC_URL` in `js/app.js`), even when you play a
+copy that runs elsewhere, such as inside Claude or from a file on your computer.
+`.github/workflows/tests.yml` runs the tests on every push.
 
 ## Project layout
 
@@ -99,6 +105,7 @@ js/data.js              question bank and AI-estimated answer weights
 js/engine.js            matching, rarity-to-depth scoring, seeded games, challenge codes
 js/app.js               UI: timer, depth gauge, reveals, results, sharing
 tests/engine.test.js    data integrity and scoring tests
+.github/workflows/      runs the tests on every push
 ```
 
 ## Adding questions
