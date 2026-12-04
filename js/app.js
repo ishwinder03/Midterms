@@ -3,6 +3,14 @@ const E = window.FathomEngine;
 const THEMES = window.FathomData.THEMES;
 const ALL = THEMES.concat([{ key: 'mix', name: 'Mixed Depths', blurb: 'A bit of everything' }]);
 const ROUND_SECONDS = 45;
+// Public home of the game. Used for challenge links whenever the page runs
+// somewhere a friend can't open (inside Claude's artifact frame, or from disk).
+const PUBLIC_URL = 'https://ishwinder03.github.io/Midterms/';
+const shareBase = () => {
+  const h = location.hostname;
+  const local = !/^https?:$/.test(location.protocol) || h.endsWith('claudeusercontent.com') || h === 'localhost' || h === '127.0.0.1';
+  return local ? PUBLIC_URL : location.href.split('#')[0];
+};
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -261,7 +269,7 @@ function finish() {
   ignoreHash = true;
   location.hash = code;
   setTimeout(() => { ignoreHash = false; }, 0);
-  $('#shareLink').value = location.href;
+  $('#shareLink').value = shareBase() + '#' + code;
   $('#shareCode').textContent = code;
   $('#copyMsg').textContent = '';
   stopTimer();
